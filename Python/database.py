@@ -9,7 +9,6 @@ try:
         host=DB_HOST,
         user=DB_USER,
         password=DB_PASSWORD,
-        database=DB_NAME
     )
 
     if connection.is_connected():
@@ -18,6 +17,7 @@ try:
         # Create The Database
         cursor.execute("CREATE DATABASE IF NOT EXISTS StoreAnalysis")
         print("Database created or verified successfully.")
+        connection.database = DB_NAME
 
         try:
             # Try to create staging tables, handle errors.
@@ -77,7 +77,7 @@ try:
                 values = list(row)
 
                 values[2] = values[2].date()
-                values[3]= values[3].date()
+                values[3] = values[3].date()
 
                 orders_list.append(tuple(values))
 
@@ -114,7 +114,7 @@ try:
             with open("../sql/create_tables.sql", "r") as file:
                 create_tables = file.read()
 
-            for statement in create_tables .split(";"):
+            for statement in create_tables.split(";"):
                 if statement.strip():
                     cursor.execute(statement)
 

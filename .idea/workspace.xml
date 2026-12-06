@@ -4,8 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bfb90ed7-0f7b-49ad-b1d3-7896c2b16f7f" name="Changes" comment="Used pandas to explore the relationships with regional shipping and customer spending. Exported the datasets into new csvs to use later. Also organized files into folders">
-      <change afterPath="$PROJECT_DIR$/Python/config_example.py" afterDir="false" />
+    <list default="true" id="bfb90ed7-0f7b-49ad-b1d3-7896c2b16f7f" name="Changes" comment="Config example">
+      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Python/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/Python/database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Python/pandas_analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/Python/pandas_analysis.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/customer_shipping_analysis.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/segment_shipping_analysis.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/analysis.sql" beforeDir="false" afterPath="$PROJECT_DIR$/sql/analysis.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,34 +27,46 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "Lura-Misner"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Lura-Misner&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Lura-Misner/Analysis_Sales.git",
-    "accountId": "16dd9194-e203-4fe7-af5c-dc7a6efc46d1"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Lura-Misner/Analysis_Sales.git&quot;,
+    &quot;accountId&quot;: &quot;16dd9194-e203-4fe7-af5c-dc7a6efc46d1&quot;
+  },
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
+    },
+    &quot;owner&quot;: &quot;Lura-Misner&quot;,
+    &quot;repository&quot;: &quot;Analysis_Sales&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
   <component name="ProjectId" id="3MiEL1lPmR8FNC7zqAcVNEwPD0J" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "analyze__data"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.database.executor&quot;: &quot;Run&quot;,
+    &quot;Python.pandas_analysis.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -64,10 +83,36 @@
       <option name="presentableId" value="Default" />
       <updated>1795824928342</updated>
     </task>
+    <task id="LOCAL-00001" summary="Config example">
+      <option name="closed" value="true" />
+      <created>1795825307822</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1795825307822</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Config example">
+      <option name="closed" value="true" />
+      <created>1795825315008</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1795825315008</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Config example">
+      <option name="closed" value="true" />
+      <created>1795825322566</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795825322566</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Used pandas to explore the relationships with regional shipping and customer spending. Exported the datasets into new csvs to use later. Also organized files into folders" />
-    <option name="LAST_COMMIT_MESSAGE" value="Used pandas to explore the relationships with regional shipping and customer spending. Exported the datasets into new csvs to use later. Also organized files into folders" />
+    <MESSAGE value="Config example" />
+    <option name="LAST_COMMIT_MESSAGE" value="Config example" />
   </component>
 </project>

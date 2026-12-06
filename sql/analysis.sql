@@ -422,3 +422,64 @@ ORDER BY o.ship_mode;
 -- Standard class accounts for the largest share of orders, sales, and total profit.
 -- First class has the highest profit margin at 13.93%, while standard class has the lowest at 12.20%
 -- Overall, profit margins are relatively consistent across shipping methods, suggesting that shipping method doesn't have a strong association with profitability here
+
+
+-- Tableau graph shows that January 2024 had the most negative profit margins at -17%, compared to -2.5% at the next lowest month
+-- What is causing this massive tank to profit margins?
+SELECT p.category, ROUND(SUM(oi.sales), 2) as sales, ROUND(SUM(oi.profit), 2) as profit,
+    ROUND(SUM(oi.profit) / SUM(oi.sales) * 100, 2) AS profit_margin
+FROM OrderItems oi
+JOIN Orders o
+ON oi.order_id = o.order_id
+JOIN Products p
+ON oi.product_key = p.product_key
+WHERE o.order_date >= '2024-01-01' AND o.order_date < '2024-02-01'
+GROUP BY p.category
+ORDER BY profit_margin;
+-- The loss is stemming from Furniture with -25.3% margins, and Technology with -16.5%
+
+-- Investigate what Furniture items are contributing to this loss
+SELECT p.sub_category, ROUND(SUM(oi.sales), 2) as sales, ROUND(SUM(oi.profit), 2) as profit,
+    ROUND(SUM(oi.profit) / SUM(oi.sales) * 100, 2) AS profit_margin
+FROM OrderItems oi
+JOIN Orders o
+ON oi.order_id = o.order_id
+JOIN Products p
+ON oi.product_key = p.product_key
+WHERE o.order_date >= '2024-01-01' AND o.order_date < '2024-02-01' AND p.category = 'Furniture'
+GROUP BY p.sub_category
+ORDER BY profit ASC;
+-- Tables account for approximately 75% of Furnitures total losses, followed by Bookcases contributing another substantial loss.
+
+/*
+Looking further, Chromcraft Bull-Nose Wood Oval Conference Tables & Bases is responsible for the majority of January losses.
+This table consistently generated losses when sold at discounted prices. At a 40% discount, the product generated an average loss of approximately $143 per unit,
+compared with a profit of approximately $77 per unit when sold without a discount. This suggests that discounting may be
+a significant contributor to the products poor profitability.
+
+Adjusting the querie slightly, we are also able to look at what might be dragging down Technologies January 2024 margins.
+Cisco 9971 IP Video Phone was sold at a 70% discount, resulting in all the loss for Technology during January 2024.
+*/
+
+-- Investigate how different discount levels effect categories.
+SELECT p.category, ROUND(oi.discount * 100, 0) AS discount, COUNT(*) AS line_items,
+    SUM(oi.quantity) AS units_sold, ROUND(SUM(oi.sales), 2) AS sales,
+    ROUND(SUM(oi.profit), 2) AS profit, ROUND(SUM(oi.profit) / SUM(oi.sales) * 100, 2) AS profit_margin
+FROM OrderItems oi
+JOIN Products p
+ON oi.product_key = p.product_key
+GROUP BY p.category, oi.discount
+ORDER BY p.category, oi.discount;
+/*
+Furniture margins decline sharply beyond 10%. At 20%, the margin is only 2.96%,
+and discounts of 30% or more result in losses.
+
+Office Supplies maintain healthy margins at a 20% discount, but margins turn
+negative at 30%. There are very few observations between 30-60%, and the
+profit losses in this range are relatively small compared to the substantial
+losses at 70-80%.
+
+Technology maintains strong margins through 30% discounts, with profitability
+turning negative at 40%. However, the 30% discount result is based on very few
+observations.
+*/
