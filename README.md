@@ -42,7 +42,9 @@ The data was imported into MySQL and reorganized into six relational tables:
 | Orders | 5,111 | Order-level information |
 | Returns | 296 | Returned order information |
 | OrderItems | 10,194 | Individual order items and associated sales details |
+
 The database structure uses relationships between customers, orders, products, managers, and returns to reduce redundant information and support more flexible analysis.
+
 ![Database Schema](Schema.png)
 
 A database schema diagram created in DrawDB is included in the repository.
